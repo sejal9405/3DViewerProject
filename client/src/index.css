@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-50: #fdfaf7;
+    --brand-100: #f9f3ea;
+    --brand-200: #ebdcc5;
+    --brand-500: #92400e;
+    --brand-600: #78350f;
+    --brand-700: #451a03;
+
+    --surface-50: #fafaf9;
+    --surface-100: #f5f5f4;
+    --surface-200: #e7e5e4;
+    --surface-400: #a8a29e;
+    --surface-700: #44403c;
+    --surface-900: #1c1917;
+    --surface-950: #0c0a09;
+  }
+
+  .dark {
+    --surface-950: #0c0a09;
+  }
+}
+
+body {
+  @apply theme-transition antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.theme-transition {
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-stone-300 rounded-full;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-stone-700;
+}
+
+/* Custom Range Input - Using standard CSS properties for custom colors to avoid @apply errors */
+input[type='range'] {
+  @apply appearance-none bg-transparent cursor-pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  @apply h-1.5 rounded-full bg-stone-200;
+}
+
+.dark input[type='range']::-webkit-slider-runnable-track {
+  @apply bg-stone-800;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 rounded-full border-2 border-white -mt-1 shadow-sm;
+  background-color: var(--brand-600);
+  /* Use the CSS variable directly to avoid build errors */
+}
+
+input[type='range']::-moz-range-thumb {
+  @apply appearance-none w-4 h-4 rounded-full border-2 border-white shadow-sm;
+  background-color: var(--brand-600);
+}
